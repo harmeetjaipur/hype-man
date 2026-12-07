@@ -62,4 +62,6 @@ store/          Chrome Web Store listing text, privacy policy and images
 - **Tip:** use a separate API key with a spending limit.
 
 ## License
-Copyright (c) 2026 Harmeet. All rights reserved. The source is public so you can read and audit it. Reusing or redistributing it requires permission.
+[MIT](LICENSE) © 2026 Harmeet. You're free to use, modify and share it.
+
+The name "Hype Man" and the store listing images are not covered by the license, so please don't publish forks under the same name.
