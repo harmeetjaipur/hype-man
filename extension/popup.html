@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hype Man</title>
+<style>
+  :root { color-scheme: light dark; --accent: #8b5cf6; }
+  body { font: 13px system-ui, sans-serif; width: 340px; margin: 0; padding: 14px; }
+  h1 { font-size: 16px; margin: 0 0 2px; display: flex; align-items: center; gap: 6px; }
+  h1 span { color: var(--accent); }
+  .sub { opacity: .65; margin-bottom: 12px; }
+  .stats { display: flex; gap: 8px; margin-bottom: 12px; }
+  .stat { flex: 1; border: 1px solid #8884; border-radius: 8px; padding: 8px; text-align: center; }
+  .stat b { display: block; font-size: 18px; }
+  .stat.ai b { color: var(--accent); }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  select, input[type=text], input[type=password], input[type=number], textarea {
+    width: 100%; box-sizing: border-box; padding: 6px; border-radius: 6px; border: 1px solid #8886; font: inherit; background: transparent;
+  }
+  textarea { height: 52px; resize: vertical; }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+  .hint { font-size: 11px; opacity: .6; margin-top: 3px; }
+  fieldset { border: 1px solid #8884; border-radius: 8px; margin: 12px 0 0; padding: 4px 10px 10px; }
+  legend { font-weight: 600; padding: 0 4px; }
+  .err { color: #e5484d; font-size: 11px; margin-top: 8px; word-break: break-word; }
+  .rank { text-align: center; margin: -4px 0 12px; font-weight: 600; color: var(--accent); min-height: 16px; }
+  .hidden { display: none !important; }
+  .perm { margin-top: 10px; gap: 8px; font-size: 12px; }
+  .ok { color: #30a46c; }
+  button { font: inherit; padding: 5px 10px; border-radius: 6px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1><span>✦</span> Hype Man</h1>
+  <div class="sub" id="tagline">More AI in your feed. Way more.</div>
+
+  <div class="stats">
+    <div class="stat ai"><b id="sAi">–</b>AI posts</div>
+    <div class="stat"><b id="sOther">–</b>other</div>
+    <div class="stat"><b id="sPct">–</b>AI share</div>
+  </div>
+  <div class="rank" id="rank"></div>
+
+  <div class="row"><strong>Enabled</strong><input type="checkbox" id="enabled"></div>
+  <div class="row" style="margin-top:6px"><span>Serious mode <span class="hint">(no jokes)</span></span><input type="checkbox" id="serious"></div>
+
+  <label for="mode">Mode</label>
+  <select id="mode">
+    <option value="highlight" data-fun="Curious: badge AI posts" data-plain="Highlight: badge AI posts">Curious: badge AI posts</option>
+    <option value="dim" data-fun="Hype Mode: badge AI, fade the humans" data-plain="Spotlight: badge AI, fade the rest">Hype Mode: badge AI, fade the humans</option>
+    <option value="only" data-fun="The Singularity: AI only, humans collapsed" data-plain="AI only: collapse everything else">The Singularity: AI only, humans collapsed</option>
+  </select>
+
+  <label for="scope">Where</label>
+  <select id="scope">
+    <option value="home">Home timeline only</option>
+    <option value="all">Everywhere on X (search, profiles, threads)</option>
+  </select>
+
+  <label for="classifier">Detection</label>
+  <select id="classifier">
+    <option value="keywords">Keywords: free, instant, local</option>
+    <option value="llm">Keywords + LLM check: more accurate</option>
+  </select>
+
+  <fieldset id="llmBox">
+    <legend>LLM</legend>
+    <label for="provider">Provider</label>
+    <select id="provider">
+      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="openai">OpenAI-compatible (OpenAI, Ollama, LM Studio, OpenRouter)</option>
+    </select>
+    <div id="baseBox">
+      <label for="baseUrl">Base URL</label>
+      <input type="text" id="baseUrl">
+      <div class="hint">Allowed: api.openai.com, openrouter.ai, localhost, 127.0.0.1. Ollama: http://localhost:11434/v1 (no key needed)</div>
+      <div class="err" id="baseErr"></div>
+    </div>
+    <div class="row perm">
+      <span id="permStatus">Checking access…</span>
+      <button id="grant" class="hidden">Grant access</button>
+    </div>
+    <label for="apiKey">API key</label>
+    <input type="password" id="apiKey" placeholder="Stored only in this browser" autocomplete="off" spellcheck="false">
+    <div class="hint">Use a separate key with a spending limit.</div>
+    <label for="model">Model</label>
+    <input type="text" id="model">
+    <label for="topic">What counts as "AI"</label>
+    <textarea id="topic"></textarea>
+    <div class="err" id="lastError"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Tuning</legend>
+    <label for="threshold">Keyword threshold</label>
+    <input type="number" id="threshold" min="1" max="10">
+    <div class="hint">Lower = more posts count as AI. 3 = one strong term, e.g. "LLM".</div>
+    <label for="extraKeywords">Extra AI keywords (one per line)</label>
+    <textarea id="extraKeywords" placeholder="Karpathy&#10;LangChain"></textarea>
+    <label for="ignoreKeywords">Never boost posts containing</label>
+    <textarea id="ignoreKeywords" placeholder="giveaway&#10;airdrop"></textarea>
+  </fieldset>
+
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

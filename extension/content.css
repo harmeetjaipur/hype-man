@@ -1,0 +1,100 @@
+/* Everything is scoped to body.aib-on so the extension is inert when off or out of scope. */
+
+/* AI posts: violet edge + badge (all modes) */
+body.aib-on article.aib-ai {
+  position: relative;
+  box-shadow: inset 3px 0 0 #8b5cf6;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.10), rgba(139, 92, 246, 0) 60%);
+}
+body.aib-on article.aib-ai::before {
+  content: attr(data-aib-badge);
+  position: absolute;
+  top: 6px;
+  right: 56px;
+  z-index: 2;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font: 700 11px/16px system-ui, sans-serif;
+  color: #fff;
+  background: #8b5cf6;
+  pointer-events: none;
+  max-width: 45%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Waiting on the LLM */
+body.aib-on article.aib-pending { box-shadow: inset 3px 0 0 rgba(139, 92, 246, 0.35); }
+
+/* Dim mode: fade everything that isn't AI */
+body.aib-mode-dim article.aib-other { opacity: 0.55; transition: opacity 0.15s; }
+body.aib-mode-dim article.aib-other:hover { opacity: 1; }
+
+/* AI-only mode: collapse non-AI posts to a thin bar (click to reveal).
+   Posts still waiting on the LLM are collapsed too, so a post never shows
+   at full height and then shrinks (which makes X's feed jump). */
+body.aib-mode-only article.aib-other:not(.aib-revealed),
+body.aib-mode-only article.aib-pending:not(.aib-revealed) {
+  height: 30px;
+  max-height: 30px;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  contain: layout paint;
+}
+body.aib-mode-only article.aib-other:not(.aib-revealed) > *,
+body.aib-mode-only article.aib-pending:not(.aib-revealed) > * { visibility: hidden; }
+body.aib-mode-only article.aib-other:not(.aib-revealed)::after,
+body.aib-mode-only article.aib-pending:not(.aib-revealed)::after {
+  content: attr(data-aib-hidden);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  font: 12px system-ui, sans-serif;
+  color: rgb(113, 118, 123);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.aib-mode-only article.aib-pending:not(.aib-revealed)::after { content: "Checking for AI…"; }
+/* One consistent "show" hint on the right, so the jokes don't all end in "Click to show" */
+body.aib-mode-only article.aib-other:not(.aib-revealed)::before {
+  content: "show ›";
+  position: absolute;
+  right: 16px;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  font: 600 12px system-ui, sans-serif;
+  color: #8b5cf6;
+}
+body.aib-mode-only article.aib-other:not(.aib-revealed)::after { padding-right: 70px; }
+
+/* Easter-egg toast */
+.aib-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font: 600 14px/1.3 system-ui, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  box-shadow: 0 8px 30px rgba(109, 40, 217, 0.45);
+  animation: aib-pop 0.35s ease-out;
+  transition: opacity 0.5s, transform 0.5s;
+  max-width: 90vw;
+  text-align: center;
+}
+.aib-toast-out { opacity: 0; transform: translate(-50%, 12px); }
+@keyframes aib-pop { from { opacity: 0; transform: translate(-50%, 20px) scale(0.9); } }

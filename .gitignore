@@ -1,0 +1,14 @@
+# build output
+*.zip
+dist/
+# secrets / local config (never commit API keys)
+.env
+.env.*
+*.pem
+*.key
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
